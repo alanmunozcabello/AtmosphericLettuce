@@ -3,7 +3,7 @@ import json
 import base64
 import fitz  # PyMuPDF
 import os
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Union
 from dotenv import load_dotenv
 
 from services.user_service import obtener_perfil_usuario
@@ -69,7 +69,7 @@ def _filtrar_informacion_planta(data: Dict) -> Dict[str, Any]:
 
 # --- LLM Service (DeepSeek/Mistral) ---
 
-def preguntar_mistral(contexto: List[Dict]) -> str | Dict:
+def preguntar_mistral(contexto: List[Dict]) -> Union[str, Dict]:
     """Consulta al LLM con un contexto dado (chat)"""
     if not DEEPSEEK_API_KEY:
         return {"error": "API Key de IA no configurada"}
@@ -120,7 +120,7 @@ def deepseek_para_correos(info_cultivo: Dict) -> str:
 
 # --- CHAT ORCHESTRATION ---
 
-def procesar_consulta_chat(payload: Dict[str, Any]) -> str | Dict:
+def procesar_consulta_chat(payload: Dict[str, Any]) -> Union[str, Dict]:
     """
     Procesa el payload del chat (texto, imágenes, pdf) y consulta a la IA.
     Refactored to use new services.

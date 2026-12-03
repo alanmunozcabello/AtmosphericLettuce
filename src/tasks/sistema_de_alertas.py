@@ -134,13 +134,11 @@ def analizar_condiciones_adversas(correo):
             f"   Llueve ahora: {llueve_ahora}, "
             f"Llovería inicial: {lloveria_inicial}")
         print(
-            f"   Diferencia temp max: {
-                temp_max_actual -
-                temp_max_inicial}°C")
+            f"   Diferencia temp max: "
+            f"{temp_max_actual - temp_max_inicial}°C")
         print(
-            f"   Diferencia temp min: {
-                temp_min_inicial -
-                temp_min_actual}°C")
+            f"   Diferencia temp min: "
+            f"{temp_min_inicial - temp_min_actual}°C")
 
         # 1. LLUVIA NO PRONOSTICADA
         if llueve_ahora and not lloveria_inicial:
@@ -182,11 +180,10 @@ def analizar_condiciones_adversas(correo):
             alertas.append(
                 {
                     "cultivo": nombre_cultivo,
-                    "tipo_alerta": f"❄️ Temperatura mínima más baja ({
-                        round(
-                            temp_min_inicial -
-                            temp_min_actual,
-                            1)}°C menos)",
+                    "tipo_alerta": (
+                        f"❄️ Temperatura mínima más baja "
+                        f"({round(temp_min_inicial - temp_min_actual, 1)}°C menos)"
+                    ),
                     "severidad": "alta",
                     "clima_inicial": {
                         "temp_min": temp_min_inicial,

@@ -1,7 +1,7 @@
 import sqlite3
 import json
 from datetime import datetime
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Union
 
 from models.cultivo import CultivoCreate, CultivoDatos, AreaCultivoDatos, CultivoResponse
 from services.user_service import usuario_existe
@@ -159,7 +159,7 @@ def eliminar_cultivo(correo: str, nombre_cultivo: str) -> Dict[str, Any]:
     except Exception as e:
         return {"error": str(e)}
 
-def obtener_todos_cultivos_usuario(correo: str) -> List[Dict[str, Any]] | Dict[str, str]:
+def obtener_todos_cultivos_usuario(correo: str) -> Union[List[Dict[str, Any]], Dict[str, str]]:
     """
     Obtiene TODOS los cultivos de un usuario SIN paginación.
     """
@@ -395,7 +395,7 @@ def filtrar_cultivos(
     except Exception as e:
         return {"error": str(e)}
 
-def obtener_nombres_cultivos(correo: str) -> List[str] | Dict[str, str]:
+def obtener_nombres_cultivos(correo: str) -> Union[List[str], Dict[str, str]]:
     """
     Obtiene solo los nombres de los cultivos para selectores ligeros.
     Retorna lista simple de strings: ["Tomate", "Lechuga", ...]
